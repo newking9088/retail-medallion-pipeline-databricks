@@ -1,0 +1,52 @@
+# Databricks notebook checkpoints
+.ipynb_checkpoints/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Databricks specific
+.databricks/
+*.dbc
+
+# Data files (don't commit large data)
+*.csv
+*.parquet
+*.json
+*.avro
+*.delta
+data/
+
+# Logs
+*.log
+logs/
+
+# Secrets and credentials
+.env
+*.pem
+*.key
+credentials.json
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
