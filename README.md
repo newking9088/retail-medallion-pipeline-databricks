@@ -201,7 +201,7 @@ Condition: ALL_SUCCESS (sequential execution)
 ## Project Structure
 
 ```
-DE-with-Genie/
+retail-medallion-pipeline-databricks/
 ├── README.md                          # This file
 ├── pipelines/                          # Pipeline source code
 │   ├── bronze.py                       # Bronze layer ingestion (8 tables)
