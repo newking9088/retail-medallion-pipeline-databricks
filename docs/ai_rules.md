@@ -14,6 +14,13 @@ These rules apply to every prompt in this project. Read them before responding, 
 - When asked to build something, produce a short plan first. Do not create or change anything until the plan is approved.
 - After executing, go back through what you did, confirm each step actually happened, and report anything missing or wrong. Do not assume success.
 
+## Use the locked tools and paths
+
+- Use the API and the dataset-type-per-layer rules pinned in `contracts.md`. If you encounter the deprecated `dlt` API (`import dlt`, `dlt.read*`, `@dlt.*`), flag it and replace it with the `dp` equivalent — do not extend it.
+- Reference every table by its fully-qualified `catalog.schema.table` name. Before reading a table, confirm that name points at the intended layer (Silver reads Bronze; Gold reads Silver). A bare `schema.table` is a bug — call it out.
+- A table must land in its layer schema (`retail.bronze`/`silver`/`gold`), never in `retail.default`. When creating a pipeline, set its default catalog to `retail` and its default schema to the layer. After a run, confirm where each table actually landed — a table in `retail.default` is a violation to fix, not an acceptable result.
+- Create files only inside the project: pipeline code under `pipelines/`, docs under `docs/`. State a file's full path before writing it, and never write outside the project root.
+
 ## Stay in scope
 
 - Do only what was asked. Do not "improve", refactor, or touch code, files, or settings outside the request.
