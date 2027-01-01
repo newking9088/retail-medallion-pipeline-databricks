@@ -1,9 +1,11 @@
+import os
 import re
 import tempfile
 import unittest
 from datetime import timedelta
 from decimal import Decimal
 from pathlib import Path
+from unittest import mock
 
 import duckdb
 from pyspark.sql import functions as F
@@ -19,7 +21,9 @@ class PipelineTest(unittest.TestCase):
         cls.temporary = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         cls.folder = Path(cls.temporary.name)
         run_local.generate(cls.folder, 0.01)
-        cls.spark = run_local.start_spark()
+        # Another Spark on the computer must not replace the installed PySpark.
+        with mock.patch.dict(os.environ, SPARK_HOME=str(cls.folder / "missing")):
+            cls.spark = run_local.start_spark()
         cls.warehouse = run_local.build(cls.spark, cls.folder)
 
     @classmethod

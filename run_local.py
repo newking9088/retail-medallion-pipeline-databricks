@@ -6,6 +6,7 @@ DataFrame here, so streaming, incremental refresh, and Unity Catalog are not exe
 """
 
 import argparse
+import os
 import sys
 import tempfile
 import types
@@ -123,6 +124,8 @@ class Warehouse:
 
 
 def start_spark() -> SparkSession:
+    # PySpark prefers the Spark named here to its own, even if it is missing or another version.
+    os.environ.pop("SPARK_HOME", None)
     spark = (
         SparkSession.builder.master("local[2]")
         .appName("retail-medallion")

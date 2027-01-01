@@ -14,6 +14,7 @@ Changes you would notice as someone who uses this project. The format follows [K
 
 - Gold tables are materialized views, as the contract requires. They were streaming tables
 - Gold reads tables by their full names, so it cannot read a table from another catalog
+- The local run uses the installed PySpark when `SPARK_HOME` points to another Spark. It stopped with an error if that folder was missing
 
 ### Removed
 
