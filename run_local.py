@@ -126,6 +126,8 @@ class Warehouse:
 def start_spark() -> SparkSession:
     # PySpark prefers the Spark named here to its own, even if it is missing or another version.
     os.environ.pop("SPARK_HOME", None)
+    # Spark starts "python3" by default, which a virtual environment on Windows does not have.
+    os.environ["PYSPARK_PYTHON"] = sys.executable
     spark = (
         SparkSession.builder.master("local[2]")
         .appName("retail-medallion")

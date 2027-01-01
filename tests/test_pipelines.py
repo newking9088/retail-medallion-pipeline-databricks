@@ -1,5 +1,6 @@
 import os
 import re
+import sys
 import tempfile
 import unittest
 from datetime import timedelta
@@ -41,6 +42,9 @@ class PipelineTest(unittest.TestCase):
                 path = (self.folder / f"{table}.parquet").as_posix()
                 db.execute(f"CREATE VIEW {table} AS FROM '{path}'")
             return db.execute(sql).fetchall()
+
+    def test_spark_uses_the_python_that_runs_the_tests(self):
+        self.assertEqual(self.spark.sparkContext.pythonExec, sys.executable)
 
     def test_bronze_keeps_every_row_and_column(self):
         for table in run_local.SOURCES:
