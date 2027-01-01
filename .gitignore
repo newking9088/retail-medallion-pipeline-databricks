@@ -31,7 +31,7 @@ Thumbs.db
 # Data files (don't commit large data)
 *.csv
 *.parquet
-*.json
+
 *.avro
 *.delta
 data/
@@ -50,3 +50,10 @@ credentials.json
 build/
 dist/
 *.egg-info/
+# Local assistant files
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.mcp.json
+.ruff_cache/
+.venv/

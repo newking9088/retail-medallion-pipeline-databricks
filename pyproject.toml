@@ -1,0 +1,26 @@
+[project]
+name = "retail-medallion-pipeline"
+version = "0.1.0"
+description = "Bronze, silver, and gold layers on Databricks, with a local runner"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "duckdb>=1.4",
+    "pyspark>=4.0,<5",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.8"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+builtins = ["spark"]
+include = ["run_local.py", "pipelines/*.py", "tests/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"pipelines/*.py" = ["E501"]

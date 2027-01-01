@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 350" width="880" height="350" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">The same pipeline files run in two places</title><desc id="d">On Databricks the files run as managed pipelines on samples.tpch. Locally a small stand-in runs the same files with Spark on data that DuckDB generates.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6e7781"/></marker></defs>
+<rect x=".5" y=".5" width="879" height="349" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<rect x="310" y="24" width="260" height="84" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="440.0" y="52.0" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Pipeline files</text>
+<text x="440.0" y="72.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">bronze.py, silver.py,</text>
+<text x="440.0" y="92.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">and gold.py, unchanged</text>
+<polyline points="370,108 370,140 220,140 220,172" fill="none" stroke="#6e7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="510,108 510,140 660,140 660,172" fill="none" stroke="#6e7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="40" y="174" width="360" height="108" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+<text x="220.0" y="204.5" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Databricks</text>
+<text x="220.0" y="224.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">managed pipelines and a job</text>
+<text x="220.0" y="244.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">samples.tpch, 43 million rows</text>
+<text x="220.0" y="264.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">streaming tables and incremental loads</text>
+<rect x="480" y="174" width="360" height="108" rx="8" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+<text x="660.0" y="204.5" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Your computer</text>
+<text x="660.0" y="224.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">run_local.py and Spark</text>
+<text x="660.0" y="244.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">generated TPC-H, 87 thousand rows</text>
+<text x="660.0" y="264.5" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">each table is built once, as a batch</text>
+<text x="40" y="322" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start">CI runs the local way on every change. The Databricks way needs a workspace.</text>
+</svg>

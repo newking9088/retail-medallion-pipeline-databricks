@@ -311,19 +311,19 @@ tech_stack = {
 
 pipeline_details = {
     "bronze_pipeline": {
-        "id": "859a22e3-3b12-4c95-bb2b-d08b8ada93a4",
+        "id": "<pipeline id>",
         "target_schema": "retail.bronze",
         "tables": 8,
         "type": "Streaming (append-only)"
     },
     "silver_pipeline": {
-        "id": "e6ab4e93-8099-44d3-babd-07de23ef324d",
+        "id": "<pipeline id>",
         "target_schema": "retail.silver",
         "tables": 8,
         "type": "Streaming + Auto CDC"
     },
     "gold_pipeline": {
-        "id": "ff56c3a1-ab6b-4108-a1d1-dcef99fb85b9",
+        "id": "<pipeline id>",
         "target_schema": "retail.gold",
         "tables": 3,
         "type": "Batch (aggregations)"
@@ -332,7 +332,7 @@ pipeline_details = {
 
 job_details = {
     "name": "medallion_pipeline_orchestration",
-    "id": "826882477782793",
+    "id": "<job id>",
     "tasks": 3,
     "dependency_flow": "bronze → silver → gold",
     "run_condition": "ALL_SUCCESS"

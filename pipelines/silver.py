@@ -2,7 +2,7 @@
 # Reads from retail.bronze, cleans data, writes to retail.silver
 
 from pyspark import pipelines as dp
-from pyspark.sql.functions import trim, col
+from pyspark.sql.functions import col, trim
 
 # ============================================================================
 # Auto CDC Tables (customer, orders) - tables that change over time

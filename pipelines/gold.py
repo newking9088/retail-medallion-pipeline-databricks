@@ -6,7 +6,7 @@ from pyspark.sql import functions as F
 from pyspark.sql.window import Window
 
 
-@dp.table(
+@dp.materialized_view(
     comment="Monthly revenue by region from retail.silver"
 )
 def gold_monthly_revenue_by_region():
@@ -14,11 +14,11 @@ def gold_monthly_revenue_by_region():
     Calculate monthly revenue aggregated by region.
     Joins: lineitem_clean → orders_clean → customer_clean → nation_clean → region_clean
     """
-    lineitem = spark.read.table("silver.lineitem_clean")
-    orders = spark.read.table("silver.orders_clean")
-    customer = spark.read.table("silver.customer_clean")
-    nation = spark.read.table("silver.nation_clean")
-    region = spark.read.table("silver.region_clean")
+    lineitem = spark.read.table("retail.silver.lineitem_clean")
+    orders = spark.read.table("retail.silver.orders_clean")
+    customer = spark.read.table("retail.silver.customer_clean")
+    nation = spark.read.table("retail.silver.nation_clean")
+    region = spark.read.table("retail.silver.region_clean")
     
     return (
         lineitem
@@ -41,7 +41,7 @@ def gold_monthly_revenue_by_region():
     )
 
 
-@dp.table(
+@dp.materialized_view(
     comment="Customer lifetime value metrics from retail.silver"
 )
 def gold_customer_lifetime_value():
@@ -49,9 +49,9 @@ def gold_customer_lifetime_value():
     Calculate customer lifetime value metrics including total orders, revenue, and segmentation.
     Joins: customer_clean ← orders_clean ← lineitem_clean
     """
-    customer = spark.read.table("silver.customer_clean")
-    orders = spark.read.table("silver.orders_clean")
-    lineitem = spark.read.table("silver.lineitem_clean")
+    customer = spark.read.table("retail.silver.customer_clean")
+    orders = spark.read.table("retail.silver.orders_clean")
+    lineitem = spark.read.table("retail.silver.lineitem_clean")
     
     # Calculate revenue and metrics per customer
     customer_metrics = (
@@ -89,7 +89,7 @@ def gold_customer_lifetime_value():
     return customer_metrics
 
 
-@dp.table(
+@dp.materialized_view(
     comment="Product performance metrics from retail.silver"
 )
 def gold_top_products():
@@ -97,8 +97,8 @@ def gold_top_products():
     Calculate product performance metrics with revenue ranking.
     Joins: part_clean ← lineitem_clean
     """
-    part = spark.read.table("silver.part_clean")
-    lineitem = spark.read.table("silver.lineitem_clean")
+    part = spark.read.table("retail.silver.part_clean")
+    lineitem = spark.read.table("retail.silver.lineitem_clean")
     
     # Calculate product metrics
     product_metrics = (

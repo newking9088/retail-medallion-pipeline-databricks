@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 640" width="880" height="640" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<title id="t">From source tables to business tables</title><desc id="d">Eight TPC-H source tables are copied to bronze, cleaned in silver, and combined into three gold tables. One job runs the three pipelines in order.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6e7781"/></marker></defs>
+<rect x=".5" y=".5" width="879" height="639" rx="10" fill="#ffffff" stroke="#d1d9e0"/>
+<rect x="40" y="30" width="270" height="92" rx="8" fill="#f6f8fa" stroke="#818b98" stroke-width="1.5"/>
+<text x="175.0" y="62.0" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Source: samples.tpch</text>
+<text x="175.0" y="82.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">8 tables of generated</text>
+<text x="175.0" y="102.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">retail data</text>
+<rect x="360" y="30" width="480" height="92" rx="8" fill="#f6f8fa" stroke="#818b98" stroke-width="1.5"/>
+<text x="380" y="70" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start">customer, orders, lineitem, part, supplier,</text>
+<text x="380" y="92" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start">partsupp, nation, region</text>
+<polyline points="175,122 175,162" fill="none" stroke="#6e7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="190" y="147" font-size="14" font-weight="400" fill="#59636e" text-anchor="start">copy</text>
+<rect x="40" y="164" width="270" height="92" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="175.0" y="196.0" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Bronze: retail.bronze</text>
+<text x="175.0" y="216.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">8 streaming tables,</text>
+<text x="175.0" y="236.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">rows are only added</text>
+<rect x="360" y="164" width="480" height="92" rx="8" fill="#f6f8fa" stroke="#818b98" stroke-width="1.5"/>
+<text x="380" y="204" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start">Every source column, unchanged, plus the load</text>
+<text x="380" y="226" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start">time and the source name</text>
+<polyline points="175,256 175,296" fill="none" stroke="#6e7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="190" y="281" font-size="14" font-weight="400" fill="#59636e" text-anchor="start">clean</text>
+<rect x="40" y="298" width="270" height="92" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="175.0" y="330.0" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Silver: retail.silver</text>
+<text x="175.0" y="350.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">8 streaming tables,</text>
+<text x="175.0" y="370.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">one for each bronze table</text>
+<rect x="360" y="298" width="480" height="92" rx="8" fill="#f6f8fa" stroke="#818b98" stroke-width="1.5"/>
+<text x="380" y="338" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start">17 quality rules drop bad rows. The newest version</text>
+<text x="380" y="360" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start">of each customer and order wins</text>
+<polyline points="175,390 175,430" fill="none" stroke="#6e7781" stroke-width="1.5" marker-end="url(#arrow)"/>
+<text x="190" y="415" font-size="14" font-weight="400" fill="#59636e" text-anchor="start">combine</text>
+<rect x="40" y="432" width="270" height="92" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+<text x="175.0" y="464.0" font-size="16" font-weight="600" fill="#1f2328" text-anchor="middle">Gold: retail.gold</text>
+<text x="175.0" y="484.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">3 materialized views,</text>
+<text x="175.0" y="504.0" font-size="14" font-weight="400" fill="#59636e" text-anchor="middle">one for each question</text>
+<rect x="360" y="432" width="480" height="92" rx="8" fill="#f6f8fa" stroke="#818b98" stroke-width="1.5"/>
+<text x="380" y="472" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start">Revenue by region and month, customer value,</text>
+<text x="380" y="494" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start">and product ranking</text>
+<text x="40" y="572" font-size="15" font-weight="400" fill="#1f2328" text-anchor="start">One job runs bronze, silver, then gold. A failed layer stops the ones after it.</text>
+<rect x="40" y="596" width="16" height="14" rx="8" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+<text x="64" y="608" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">detail rows</text>
+<rect x="163" y="596" width="16" height="14" rx="8" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5"/>
+<text x="187" y="608" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">business tables</text>
+<rect x="314" y="596" width="16" height="14" rx="8" fill="#f6f8fa" stroke="#818b98" stroke-width="1.5"/>
+<text x="338" y="608" font-size="13" font-weight="400" fill="#59636e" text-anchor="start">source and notes</text>
+</svg>
